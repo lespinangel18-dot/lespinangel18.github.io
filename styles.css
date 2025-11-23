@@ -1,0 +1,325 @@
+/* --- Paleta de Colores: ---
+#051F20 (Verde muy oscuro)
+#0B2B26 (Verde oscuro)
+#163832 (Verde bosque)
+#235347 (Verde teal oscuro)
+#8EB69B (Verde menta/grisáceo)
+#DAF1DE (Verde muy claro, casi blanco)
+------------------------------------------------ */
+
+/* --- 1. Base y Tipografía (Minimalista) --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-color: #DAF1DE; /* Fondo minimalista: Verde muy claro */
+    color: #0B2B26; /* Texto principal: Verde oscuro */
+    overflow-x: hidden;
+    animation: fadeIn 1.5s ease-out; /* Animación de carga */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+
+/* Creación del OVERLAY (Capa semi-transparente oscura) */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(5, 31, 32, 0.7); /* #051F20 con 70% de opacidad */
+    z-index: -1;
+}
+
+header h1, header p {
+    position: relative;
+    z-index: 1; 
+}
+
+header h1 {
+    font-weight: 700;
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 1px;
+}
+
+nav {
+    background-color: #163832;
+    position: sticky;
+    top: 0;
+    z-index: 5; /* ¡NUEVO VALOR PARA EVITAR CONFLICTOS CON LA CURVA! */
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    text-align: center;
+    margin: 0;
+}
+
+nav ul li {
+    display: inline-block;
+}
+
+nav ul li a {
+    color: #DAF1DE;
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    transition: background-color 0.3s ease;
+    font-weight: 600;
+}
+
+nav ul li a:hover {
+    background-color: #0B2B26; /* Verde oscuro en hover */
+}
+
+/* --- 4. Secciones y Contenido --- */
+section {
+    padding: 40px;
+    margin-bottom: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #235347; /* Detalle de color: Verde teal oscuro */
+    transition: transform 0.3s ease-in-out; 
+}
+
+/* Animación: se levanta ligeramente al pasar el mouse */
+section:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+h2 {
+    color: #0B2B26; /* Títulos de sección: Verde oscuro */
+    font-weight: 600;
+    font-size: 1.8em;
+    border-bottom: 2px solid #8EB69B; /* Línea divisoria sutil: Verde menta */
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #163832; /* Subtítulos: Verde bosque */
+    font-weight: 500;
+    font-size: 1.3em;
+    margin-top: 25px;
+}
+
+ul li {
+    list-style-type: '🌿'; /* Viñeta personalizada */
+    padding-left: 10px;
+    margin-bottom: 8px;
+}
+
+/* --- 5. Galería de Fotos --- */
+.foto-galeria {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.foto-galeria img {
+    width: 100%;
+    max-width: 350px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.5s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.foto-galeria img:hover {
+    transform: scale(1.05); /* Zoom sutil al pasar el mouse */
+    cursor: pointer;
+}
+
+/* --- 6. Pie de Página --- */
+footer {
+    background-color: #051F20; /* Pie de página: Verde muy oscuro */
+    color: #DAF1DE;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+/* --- 7. Animaciones de Fluidez (Keyframes) --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 8. Estilos para Mapa de Ubicación Responsivo --- */
+.map-responsive {
+    overflow: hidden;
+    padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+    position: relative;
+    height: 0;
+    border-radius: 8px;
+}
+
+.map-responsive iframe {
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    border: 0;
+}
+
+/* --- 9. Media Queries (Responsividad) --- */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 10px 0;
+    }
+    header h1 {
+        font-size: 1.8em;
+    }
+    nav ul li {
+        display: block;
+        width: 100%;
+    }
+    nav ul li a {
+        padding: 10px 0;
+        border-bottom: 1px solid #163832;
+    }
+    section {
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+    .foto-galeria {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+    .foto-galeria img {
+        max-width: 90%;
+        height: auto;
+    }
+}
+
+/* --- Modificaciones para Hero Section (Estilo de Referencia) --- */
+
+/* 1. Estilo del Contenedor de Contenido (Centrado Vertical) */
+.hero-content {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+/* --- Bloque de CÓDIGO FINAL DE HEADER (REEMPLAZA el anterior cerca de la Línea 235) --- */
+header {
+    /* 1. Fondo de Imagen y Posición (Parallax y Centrado) */
+    background-image: url('header_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax */
+    
+    /* 2. Propiedades de la Hero Section */
+    position: relative;
+    color: #DAF1DE;
+    padding: 0; /* Quitamos padding, usamos height */
+    height: 450px;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    
+    /* ELIMINAMOS el clip-path de aquí */
+    
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1; 
+}  
+/* Ajustar el texto para que se vea mejor */
+header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Sombra de texto para contraste */
+}
+
+/* Creación del OVERLAY (Capa semi-transparente oscura) */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Usa el color oscuro de tu paleta con 70% de opacidad */
+    background-color: rgba(5, 31, 32, 0.7); 
+    z-index: 0; /* Asegura que esté justo encima de la imagen */
+}
+
+header p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+/* --- Nuevo Estilo de Botón: Moderno, Ghost y Animado --- */
+.btn-principal {
+    display: inline-block;
+    
+    /* Colores del botón en estado normal (Ghost/Outline) */
+    background-color: transparent; /* Fondo transparente */
+    color: #DAF1DE; /* Texto en verde muy claro (contraste con el fondo oscuro) */
+    border: 2px solid #DAF1DE; /* Borde con el mismo color del texto */
+
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 8px; /* Bordes ligeramente más redondeados */
+    font-weight: 600;
+    font-size: 1.1em;
+    cursor: pointer;
+    
+    /* Transiciones para suavizar todos los efectos */
+    transition: all 0.3s ease-in-out;
+}
+
+/* Efecto al pasar el ratón (Hover): Se rellena el botón */
+.btn-principal:hover {
+    background-color: #DAF1DE; /* Relleno con el color claro */
+    color: #051F20; /* Texto se vuelve verde muy oscuro */
+    border-color: #8EB69B; /* Borde cambia sutilmente */
+    transform: translateY(2px); /* Se levanta un poco */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Sombra más pronunciada */
+}
+
+/* Efecto al hacer clic (Active): Animación de presión */
+.btn-principal:active {
+    transform: translateY(0); /* Vuelve a su posición original */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* --- 11. Estilo para Resaltar Texto Clave (Highlight) --- */
+.highlight {
+    /* Usamos el color más claro de la paleta para el fondo del texto */
+    background-color: #8eb69b90; /* Verde menta con transparencia */
+    color: #051F20; /* Texto oscuro sobre el resaltado */
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600; /* Lo hacemos negrita */
+}
+
+/* --- 12. Contenedor Curvo para la Transición (Mejora de Encaje) --- */
+.header-clip {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px; /* Altura de la curva visible */
+    background-color: #163832; /* Usa el color de la barra de navegación */
+    z-index: 2; /* Sobre el overlay, pero bajo la navegación */
+    
+    /* El diseño curvo del pico que apunta hacia arriba */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%);
+}
